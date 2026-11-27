@@ -69,6 +69,16 @@ class TestIntegrationBehavior(unittest.TestCase):
         })
         self.assertEqual(stripped, {"Host": "example.com", "Accept": "application/json"})
 
+    def test_windows_device_names_are_reserved_with_extensions(self):
+        for name in ("COM1.txt", "lpt9.PNG", "nul.tar.gz", "con .txt"):
+            value = content_disposition(name)
+            fallback = value.split('filename="', 1)[1].split('"', 1)[0]
+            self.assertTrue(fallback.startswith("_"), (name, fallback))
+
+    def test_filename_rejects_unicode_format_controls(self):
+        for name in ("evil\u202etxt", "zero\u200bwidth.txt", "bidi\u2066name.pdf", "bom\ufeffname.pdf"):
+            expect_error(self, lambda: content_disposition(name), "invalid_filename")
+
 
 def _make_filename_valid(name):
     def test(self):

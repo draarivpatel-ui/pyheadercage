@@ -69,6 +69,17 @@ class TestSecurityBehavior(unittest.TestCase):
         self.assertTrue(report.ok)
         self.assertIn("technology_disclosure", codes(report))
 
+    def test_duplicate_csp_directive_is_an_error_and_first_directive_is_kept(self):
+        headers = _strict_headers()
+        headers["Content-Security-Policy"] = (
+            "default-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; "
+            "script-src 'unsafe-eval'; script-src 'none'"
+        )
+        report = audit_security_headers(headers, sensitive=True)
+        self.assertFalse(report.ok)
+        self.assertIn("duplicate_directive", codes(report))
+        self.assertIn("unsafe_eval", codes(report))
+
 
 def _make_valid_override(name, value):
     def test(self):

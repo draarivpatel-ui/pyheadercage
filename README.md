@@ -1,8 +1,10 @@
 # pyheadercage
 
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/draarivpatel-ui/pyheadercage/badge)](https://securityscorecards.dev/viewer/?uri=github.com/draarivpatel-ui/pyheadercage)
+
 Zero-dependency HTTP security header and response-splitting firewall for Python 3.9 and newer.
 
-pyheadercage treats header input as hostile input. It strictly validates RFC 9110 header names and ASCII-safe values, blocks CR/LF/NUL/control/obs-fold/bidirectional/non-ASCII smuggling, builds and audits security response headers, encodes download filenames without traversal or quote injection, validates Set-Cookie, Vary, and Link values, and strips hop-by-hop plus client-controlled forwarding headers at proxy boundaries.
+pyheadercage treats header input as hostile input. It strictly validates RFC 9110 header names and ASCII-safe values, blocks CR/LF/NUL/control/obs-fold/bidirectional/non-ASCII smuggling, builds and audits security response headers (including duplicate CSP directives), encodes download filenames without traversal, invisible-format-control, device-name, or quote injection, validates Set-Cookie, Vary, and Link values, and strips hop-by-hop plus client-controlled forwarding headers at proxy boundaries.
 
 ## Install
 

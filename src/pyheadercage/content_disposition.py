@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from urllib.parse import quote_from_bytes
 
 from .errors import HeaderCageError
@@ -28,8 +29,8 @@ def _split_filename(filename: object) -> str:
         raise HeaderCageError("invalid_filename", "filename exceeds the length limit")
     for char in filename:
         codepoint = ord(char)
-        if codepoint < 0x20 or codepoint == 0x7F:
-            raise HeaderCageError("invalid_filename", "filename contains a control character")
+        if codepoint < 0x20 or codepoint == 0x7F or unicodedata.category(char) == "Cf":
+            raise HeaderCageError("invalid_filename", "filename contains a control or invisible formatting character")
     basename = re.split(r"[\\/]+", filename)[-1]
     if not basename:
         raise HeaderCageError("invalid_filename", "filename must not end in a path separator")
@@ -57,7 +58,8 @@ def _ascii_fallback(basename: str, fallback: str) -> str:
     candidate = candidate[:MAX_FALLBACK_LENGTH].strip(" .")
     if not candidate:
         candidate = "download"
-    if candidate.lower() in _RESERVED_DEVICE_NAMES:
+    device_stem = candidate.lower().split(".", 1)[0].rstrip(" .")
+    if device_stem in _RESERVED_DEVICE_NAMES:
         candidate = "_" + candidate
     return candidate
 

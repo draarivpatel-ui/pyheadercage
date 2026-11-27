@@ -177,25 +177,32 @@ def _normalized_headers(headers: object, findings: List[AuditFinding]) -> Dict[s
     return {name.lower(): value for name, value in pairs}
 
 
-def _parse_csp(value: str) -> Dict[str, List[str]]:
+def _parse_csp(value: str) -> Tuple[Dict[str, List[str]], Tuple[str, ...]]:
     directives = {}
+    duplicates = []
     for chunk in value.split(";"):
         chunk = chunk.strip()
         if not chunk:
             continue
         parts = chunk.split()
-        directives[parts[0].lower()] = parts[1:]
-    return directives
+        name = parts[0].lower()
+        if name in directives:
+            duplicates.append(name)
+            continue
+        directives[name] = parts[1:]
+    return directives, tuple(duplicates)
 
 
 def _audit_csp(value: Optional[str], findings: List[AuditFinding]) -> None:
     if value is None:
         _finding(findings, CSP, "error", "missing", "Content-Security-Policy is missing")
         return
-    directives = _parse_csp(value)
+    directives, duplicates = _parse_csp(value)
     if not directives:
         _finding(findings, CSP, "error", "empty", "Content-Security-Policy is empty")
         return
+    if duplicates:
+        _finding(findings, CSP, "error", "duplicate_directive", "CSP contains a duplicate directive")
     default_sources = directives.get("default-src", [])
     if not default_sources:
         _finding(findings, CSP, "error", "missing_default_src", "CSP lacks default-src")
