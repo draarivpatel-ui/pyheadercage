@@ -1,6 +1,6 @@
 # pyheadercage
 
-[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/draarivpatel-ui/pyheadercage/badge)](https://securityscorecards.dev/viewer/?uri=github.com/draarivpatel-ui/pyheadercage)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/draarivpatel-ui/pyheadercage/badge)](https://scorecard.dev/viewer/?uri=github.com/draarivpatel-ui/pyheadercage)
 
 Zero-dependency HTTP security header and response-splitting firewall for Python 3.9 and newer.
 
