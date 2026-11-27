@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyheadercage"
+version = "1.0.0"
+description = "Zero-dependency HTTP security header builder, CRLF firewall, safe filename encoder, cookie validator, and proxy header stripper"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "pyheadercage contributors" }]
+keywords = [
+    "http-headers",
+    "security-headers",
+    "crlf-injection",
+    "response-splitting",
+    "content-disposition",
+    "set-cookie",
+    "x-forwarded-for",
+    "security",
+    "zero-dependency",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.scripts]
+pyheadercage = "pyheadercage.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/draarivpatel-ui/pyheadercage"
+Repository = "https://github.com/draarivpatel-ui/pyheadercage"
+Issues = "https://github.com/draarivpatel-ui/pyheadercage/issues"
+Documentation = "https://github.com/draarivpatel-ui/pyheadercage#readme"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["pyheadercage*"]
+exclude = ["tests*"]
+
+[tool.setuptools.package-data]
+pyheadercage = ["py.typed"]
